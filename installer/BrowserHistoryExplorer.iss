@@ -2,7 +2,7 @@
   #error PublishDir must point to a self-contained win-x64 publish directory.
 #endif
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #ifndef InstallerOutputDir
   #define InstallerOutputDir SourcePath + "..\artifacts\installer"

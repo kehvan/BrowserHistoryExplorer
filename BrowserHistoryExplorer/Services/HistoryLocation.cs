@@ -7,7 +7,7 @@ public static class HistoryLocation
 {
     /// <summary>
     /// Builds the UNC path of a user's browser History file on a remote device,
-    /// e.g. \\desktop-jeanett\c$\Users\jeanette\AppData\Local\Google\Chrome\User Data\Default\History.
+    /// e.g. \\workstation-01\c$\Users\sample.user\AppData\Local\Google\Chrome\User Data\Default\History.
     /// </summary>
     public static string GetHistoryPath(string deviceName, string userName, Browser browser)
     {

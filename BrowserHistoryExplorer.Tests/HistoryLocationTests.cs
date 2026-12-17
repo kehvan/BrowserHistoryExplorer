@@ -9,20 +9,20 @@ public class HistoryLocationTests
     public void GetHistoryPath_PointsAtTheDefaultProfileOnTheDevicesAdminShare()
     {
         Assert.Equal(
-            @"\\desktop-jeanett\c$\Users\jeanette\AppData\Local\Google\Chrome\User Data\Default\History",
-            HistoryLocation.GetHistoryPath(" desktop-jeanett ", "jeanette", Browser.Chrome));
+            @"\\workstation-01\c$\Users\sample.user\AppData\Local\Google\Chrome\User Data\Default\History",
+            HistoryLocation.GetHistoryPath(" workstation-01 ", "sample.user", Browser.Chrome));
 
         Assert.Equal(
-            @"\\desktop-jeanett\c$\Users\jeanette\AppData\Local\Microsoft\Edge\User Data\Default\History",
-            HistoryLocation.GetHistoryPath("desktop-jeanett", "jeanette", Browser.Edge));
+            @"\\workstation-01\c$\Users\sample.user\AppData\Local\Microsoft\Edge\User Data\Default\History",
+            HistoryLocation.GetHistoryPath("workstation-01", "sample.user", Browser.Edge));
     }
 
     [Theory]
-    [InlineData("", "jeanette")]
-    [InlineData("desktop-jeanett", "   ")]
-    [InlineData(@"desktop-jeanett\d$", "jeanette")]
-    [InlineData("desktop-jeanett", "..")]
-    [InlineData("desktop-jeanett", @"VALLEYPL\jeanette")]
+    [InlineData("", "sample.user")]
+    [InlineData("workstation-01", "   ")]
+    [InlineData(@"workstation-01\d$", "sample.user")]
+    [InlineData("workstation-01", "..")]
+    [InlineData("workstation-01", @"EXAMPLE\sample.user")]
     public void GetHistoryPath_RejectsNamesThatWouldChangeThePath(string device, string user)
     {
         Assert.Throws<ArgumentException>(() => HistoryLocation.GetHistoryPath(device, user, Browser.Chrome));

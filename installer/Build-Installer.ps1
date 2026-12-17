@@ -2,7 +2,7 @@
 param(
     [string]$IsccPath,
     [ValidatePattern('^\d+\.\d+\.\d+$')]
-    [string]$Version = '1.0.0'
+    [string]$Version = '1.0.1'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,6 +41,23 @@ try {
     foreach ($file in 'BrowserHistoryExplorer.exe', 'coreclr.dll', 'PresentationFramework.dll', 'e_sqlite3.dll') {
         if (-not (Test-Path -LiteralPath (Join-Path $stagingDir $file))) {
             throw "Self-contained publish is missing required file: $file"
+        }
+    }
+
+    $privatePaths = @($root, [Environment]::GetFolderPath('UserProfile')) |
+        Where-Object { $_ } | ForEach-Object { $_; $_.Replace('\', '/') }
+    foreach ($file in 'BrowserHistoryExplorer.exe', 'BrowserHistoryExplorer.dll', 'BrowserHistoryExplorer.pdb') {
+        $path = Join-Path $stagingDir $file
+        if (Test-Path -LiteralPath $path) {
+            $bytes = [IO.File]::ReadAllBytes($path)
+            foreach ($encoding in @([Text.Encoding]::UTF8, [Text.Encoding]::Unicode)) {
+                $text = $encoding.GetString($bytes).Replace('\\', '\')
+                foreach ($privatePath in $privatePaths) {
+                    if ($text.IndexOf($privatePath, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                        throw "Published file $file contains a local source/user-profile path. Check the PathMap build configuration."
+                    }
+                }
+            }
         }
     }
 

@@ -30,17 +30,19 @@ dotnet test
 
 The Inno Setup installer targets supported 64-bit Windows 10/11 systems (Windows 10 version 1809 or later is enforced by Setup; the OS must also be supported by .NET 10). It bundles the .NET runtime, WPF, and SQLite. No SDK, browser, or separate runtime installation is needed on the destination computer. It does not support macOS, Linux, or 32-bit Windows.
 
-Install by running `artifacts\installer\BrowserHistoryExplorer-Setup-1.0.0-win-x64.exe`. It installs for the current Windows user, adds a Start menu shortcut, offers an optional desktop shortcut, and registers an uninstaller in Windows Settings > Apps. Setup does not require administrator privileges or grant access to remote devices. Domain connectivity and remote permissions are still required for remote history; saved files can be opened without a domain.
+Install by running `artifacts\installer\BrowserHistoryExplorer-Setup-1.0.1-win-x64.exe`. It installs for the current Windows user, adds a Start menu shortcut, offers an optional desktop shortcut, and registers an uninstaller in Windows Settings > Apps. Setup does not require administrator privileges or grant access to remote devices. Domain connectivity and remote permissions are still required for remote history; saved files can be opened without a domain.
 
 To rebuild, install Inno Setup 6.3 or later and run:
 
 ```powershell
 .\installer\Build-Installer.ps1
 # Optional custom compiler path/version:
-.\installer\Build-Installer.ps1 -IsccPath 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' -Version '1.0.1'
+.\installer\Build-Installer.ps1 -IsccPath 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' -Version '1.0.2'
 ```
 
 The script publishes a self-contained Release build, compiles the installer, and retains the published payload under `artifacts\publish\win-x64`. The setup executable is not digitally signed; Windows may display an unknown-publisher/SmartScreen warning. For organization-wide distribution, sign it with your organization's trusted code-signing certificate.
+
+Documentation and test names are fictional. Builds map source paths to a neutral `C:\Source` location and disable Source Link/revision stamping so application assemblies/debug symbols do not disclose the developer's local source directory or repository mapping. The installer build checks application binaries/symbols for the current developer's source and user-profile paths before packaging. Build caches and Git metadata are not release deliverables; share the installer rather than an entire working-folder copy.
 
 The app reads
 
@@ -53,7 +55,7 @@ The app reads
 
 - The grid shows one row per visit, newest first, with times in this computer's local time zone. **Visit Count** and **Typed Count** are totals for the URL.
 - Only the browser's `Default` profile is read.
-- The profile folder on a device does not always match the login name (for example `jeanette.VALLEYPL`). If a history is not found, type the folder name into the **User** box.
+- The profile folder on a device does not always match the login name (for example `sample.user.EXAMPLE`). If a history is not found, type the folder name into the **User** box.
 - A running browser keeps `History` locked, so the app copies it to a temporary folder, reads the copy, and deletes it.
 
 ## Layout

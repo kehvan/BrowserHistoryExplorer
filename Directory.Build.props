@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- Keep developer-machine source paths out of assemblies and debug symbols. -->
+    <PathMap>$(MSBuildProjectDirectory)=C:\Source\$(MSBuildProjectName)</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>
