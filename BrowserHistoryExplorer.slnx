@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BrowserHistoryExplorer.Tests/BrowserHistoryExplorer.Tests.csproj" />
+  <Project Path="BrowserHistoryExplorer/BrowserHistoryExplorer.csproj" />
+</Solution>

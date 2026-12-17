@@ -1,0 +1,102 @@
+<Window x:Class="BrowserHistoryExplorer.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Browser History Explorer - Help" Width="860" Height="720"
+        MinWidth="540" MinHeight="400" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style TargetType="Paragraph">
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="Heading" TargetType="Paragraph">
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,20,0,12" />
+        </Style>
+        <Style x:Key="Subheading" TargetType="Paragraph">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,12,0,6" />
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="16,12" TextWrapping="Wrap"
+                   Text="Scroll to read. Use the magnifying glass at the bottom to find a word, such as Typed Count or printing." />
+        <FlowDocumentReader x:Name="HelpReader" ViewingMode="Scroll" IsPageViewEnabled="False"
+                            IsTwoPageViewEnabled="False" IsFindEnabled="True">
+            <FlowDocument FontFamily="Segoe UI" FontSize="14" PagePadding="24" ColumnWidth="1000">
+                <Paragraph FontSize="26" FontWeight="Bold">Browser History Explorer: User Guide</Paragraph>
+                <Paragraph>This app displays the saved web browsing history recorded by Google Chrome or Microsoft Edge. You can read history from an authorized remote computer, or open a database file that someone has already copied. You do not need to know SQL or how databases work.</Paragraph>
+                <Paragraph><Bold>Use responsibly:</Bold> browsing history can contain private information, search terms, and confidential addresses. Only examine history you are authorized to access, and protect any copied databases and printed/PDF reports.</Paragraph>
+
+                <Paragraph Style="{StaticResource Heading}">1. Open a history</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">From a computer on your network</Paragraph>
+                <Paragraph>1. Choose a computer from the <Bold>Device</Bold> dropdown. These names come from Active Directory, your organization's directory of computers and accounts. You can also type a device name and then press Tab.</Paragraph>
+                <Paragraph>2. Wait for the <Bold>User</Bold> dropdown to update, then choose a profile. This list shows actual user folders on that device, not everyone in Active Directory. Shared and template folders are excluded. You can type a folder name if needed. A folder may look like jeanette or jeanette.DOMAIN.</Paragraph>
+                <Paragraph>3. Choose <Bold>Google Chrome</Bold> or <Bold>Microsoft Edge</Bold>, then click <Bold>Load History</Bold>. Wait until the status line at the bottom reports the loaded history.</Paragraph>
+                <Paragraph>The device must be online and reachable. Your Windows account needs permission to read the device's administrative C$ share, normally requiring administrator rights on the remote device. Installing this app does not grant those rights. To use a different authorized account, close the app and use Windows' Run as different user option.</Paragraph>
+                <Paragraph>The app looks in C:\Users\{profile}\AppData\Local\Google\Chrome\User Data\Default\History, or the equivalent Microsoft\Edge path. Only the browser's <Bold>Default</Bold> profile is loaded this way. For another browser profile, copy its History file and use Open History File.</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">From a saved file, USB drive, or UNC network path</Paragraph>
+                <Paragraph>Click <Bold>Open History File...</Bold>, browse to the saved database, select it, and click Open. You can also enter a network address such as \\server\share\History in the file dialog. The file is usually called History with no extension, but renamed files are also supported. This option does not require Active Directory or a Device/User selection.</Paragraph>
+                <Paragraph>The original file is not modified: the app reads a temporary copy. If the copied database has a matching write-ahead log, keep it beside the database with its matching name, for example History and History-wal. A file copied while the browser is changing it may be incomplete or inconsistent; use an authorized, consistent copy, preferably made after closing the browser.</Paragraph>
+
+                <Paragraph Style="{StaticResource Heading}">2. Read and filter the grid</Paragraph>
+                <Paragraph>Each row represents one recorded page visit, not necessarily a different website. The same address can appear on many rows. New histories start with the newest visits first.</Paragraph>
+                <Paragraph>To filter, type text into a small box directly below a column heading. A row is shown only if that column contains your text. Matching ignores upper/lower case. For example, enter payroll below Title or example.com below URL.</Paragraph>
+                <Paragraph>Several column filters combine: the row must match <Bold>all</Bold> of them. These are text searches, even for numbers and dates. For example, 6 matches 6, 16, and 60; it is not a numeric comparison. Enter a date such as 2026-12-17 below Visit Time to find that date. Greater-than signs and date ranges are not special operators.</Paragraph>
+                <Paragraph>After a brief pause in typing, the bottom-right count shows how many visits match and how many were loaded. Click <Bold>Clear Filters</Bold> to restore all loaded visits. Click a heading caption to sort; click it again to reverse the order. Filtering hides rows; it does not delete any history.</Paragraph>
+
+                <Paragraph Style="{StaticResource Heading}">3. What each column means</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">Visit Time</Paragraph>
+                <Paragraph>The browser's recorded time for this visit, displayed as year-month-day hour:minute:second (24-hour clock). Times are converted to the local time zone of the computer running this app, not necessarily the remote computer's time zone. A blank value means the stored time was missing or invalid.</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">Title</Paragraph>
+                <Paragraph>The page title saved for this URL, such as Inbox or Quarterly Report. This is a label supplied by the webpage, not a document filename. It may be blank or may reflect a later title for that URL rather than the title at the exact time of every visit.</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">URL</Paragraph>
+                <Paragraph>The recorded page address, such as https://example.com/reports. Different paths and query strings can create different URLs on the same website. An address may reveal search terms or other sensitive information. The app displays it as text and does not open the website.</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">Visit Count</Paragraph>
+                <Paragraph>The browser's stored total visit count for that <Bold>URL</Bold>, not a separate count for this individual row. It repeats across rows with the same URL. It is not necessarily the number of matching rows or a lifetime total: deleted, expired, imported, or synchronized history can affect what the database contains.</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">Typed Count</Paragraph>
+                <Paragraph>The browser's stored count of visits to this URL classified as <Bold>typed navigation</Bold>, generally navigation through the address bar rather than clicking a page link. It is a URL-level total and repeats across rows for that URL.</Paragraph>
+                <Paragraph>For example, <Bold>6</Bold> means the browser recorded six typed-classified navigations to that URL. It does <Bold>not</Bold> prove that a person manually typed the complete address six times. Address-bar suggestions and browser behavior can affect the classification. It does not count keystrokes, searches typed into a webpage, or text entered in forms. A zero does not mean the page was never visited.</Paragraph>
+                <Paragraph Style="{StaticResource Subheading}">Transition</Paragraph>
+                <Paragraph>How this <Bold>particular visit</Bold> was classified. This differs from Typed Count, which summarizes the URL. The app displays the core classification; additional redirect/navigation flags stored by the browser are not shown.</Paragraph>
+                <List MarkerStyle="Disc">
+                    <ListItem><Paragraph><Bold>Link:</Bold> navigation classified as following a link.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Typed:</Bold> address-bar/typed-classified navigation, not proof of manually typing every character.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Bookmark:</Bold> bookmark or other suggested navigation classified by Chromium as an automatic bookmark.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Reload:</Bold> refreshing or reloading a page.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Form submit:</Bold> navigation caused by submitting a webpage form.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Subframe / Manual subframe:</Bold> automatic or user-initiated navigation inside an embedded frame. It may not represent a separately opened page.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Generated:</Bold> browser-generated navigation, often from an address-bar search or suggestion.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Start page:</Bold> navigation classified as the browser's start page.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Keyword / Keyword generated:</Bold> navigation involving an address-bar keyword or associated generated visit.</Paragraph></ListItem>
+                    <ListItem><Paragraph><Bold>Other (number):</Bold> a core type this version of the app does not name.</Paragraph></ListItem>
+                </List>
+                <Paragraph Style="{StaticResource Subheading}">Duration</Paragraph>
+                <Paragraph>The duration recorded by the browser for the visit, shown as hours:minutes:seconds. For example, 0:01:15 is one minute and fifteen seconds. A blank value means no positive usable duration was recorded. A positive duration below one second displays as 0:00:00.</Paragraph>
+                <Paragraph>This is <Bold>not reliable proof of active reading or time spent working</Bold>. Background tabs, navigation timing, browser shutdown, and incomplete records can affect it. A blank duration does not prove that the page was ignored.</Paragraph>
+
+                <Paragraph Style="{StaticResource Heading}">4. Select rows and print</Paragraph>
+                <Paragraph>Click a row to select it. For adjacent rows, click the first row, hold <Bold>Shift</Bold>, and click the last row. For rows scattered through the grid, hold <Bold>Ctrl</Bold> while clicking each row. Ctrl+click a selected row to remove it from the selection. Use <Bold>Clear Selection</Bold> to deselect every row.</Paragraph>
+                <Paragraph>The <Bold>Print:</Bold> dropdown follows your most recent action:</Paragraph>
+                <List MarkerStyle="Disc">
+                    <ListItem><Paragraph>Entering a column filter selects <Bold>Filtered history</Bold>.</Paragraph></ListItem>
+                    <ListItem><Paragraph>Selecting one or more rows selects <Bold>Selected rows</Bold>, including nonadjacent selections.</Paragraph></ListItem>
+                    <ListItem><Paragraph>Clearing the row selection, clearing all filter text, or clicking Clear Filters selects <Bold>Entire history</Bold>. Clearing a selection chooses Entire history even if filters are still visible. Changing a filter again chooses Filtered history.</Paragraph></ListItem>
+                </List>
+                <Paragraph>You can always choose a different print scope yourself. <Bold>Review the dropdown before printing</Bold>: Entire history includes every loaded visit, even those hidden by filters. Filtered history includes every matching row, not just the rows currently visible without scrolling. Selected rows includes only the selected rows remaining in the filtered view.</Paragraph>
+                <Paragraph>Click <Bold>Print...</Bold>, choose a printer and settings in the Windows print dialog, then confirm. All three scopes follow the grid's current sort order. The report includes the loaded source, scope, visit count, print time, and all seven data fields. Long titles and addresses wrap over multiple lines/pages instead of being clipped.</Paragraph>
+                <Paragraph>To create a PDF instead of printing on paper, choose <Bold>Microsoft Print to PDF</Bold> if installed, confirm, then choose a filename and save location. Printing a large history may take time and use many pages. No rows to print means the current scope is empty; check filters or select some rows.</Paragraph>
+
+                <Paragraph Style="{StaticResource Heading}">5. Troubleshooting and limitations</Paragraph>
+                <Paragraph><Bold>Active Directory lookup failed:</Bold> check domain/network/VPN connectivity and the Windows account you are using. You can still type a device/profile name or open a saved file.</Paragraph>
+                <Paragraph><Bold>Could not list profiles / access denied:</Bold> verify your account can access \\device\c$\Users. The device may be offline, file sharing may be blocked, or you may lack permission. No permissions are bypassed. You can enter a known profile folder manually.</Paragraph>
+                <Paragraph><Bold>History file not found:</Bold> check Device, profile folder, and Browser. The person may not have used that browser's Default profile. Another profile such as Profile 1 requires opening its History file separately.</Paragraph>
+                <Paragraph><Bold>File cannot be read as SQLite:</Bold> ensure you selected Chrome/Edge's History database rather than a shortcut, HTML export, or unrelated file. Obtain a fresh consistent copy and its matching write-ahead log if needed.</Paragraph>
+                <Paragraph><Bold>Empty grid:</Bold> clear all filters and inspect the bottom-right count. The database may contain no recorded visits.</Paragraph>
+                <Paragraph><Bold>Printing failed:</Bold> check that the printer is installed, online, and available to your Windows account. Try Microsoft Print to PDF to distinguish printer problems from report-generation problems.</Paragraph>
+                <Paragraph><Bold>Missing activity:</Bold> this app only shows visits stored in the database you loaded. It cannot recover deleted history or show private/incognito browsing that the browser did not save. Records do not conclusively identify the person at the keyboard or prove intentional activity.</Paragraph>
+                <Paragraph><Bold>Installation:</Bold> the Windows installer includes the .NET runtime. Network access still requires the appropriate permissions. Close the app before upgrading or uninstalling it. Printed reports and separately saved history files are not removed when the app is uninstalled.</Paragraph>
+            </FlowDocument>
+        </FlowDocumentReader>
+    </DockPanel>
+</Window>
